@@ -74,7 +74,9 @@ function App() {
         return;
       }
 
-      setItems((currentItems) => currentItems.filter((item) => item.id !== id));
+      setItems((currentItems) => (
+        currentItems.filter((item) => String(item.id) !== String(id))
+      ));
       setError('');
     } catch {
       setError('Something went wrong. Please try again.');

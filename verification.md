@@ -13,7 +13,7 @@ Verification run for the approved implementation. See remaining limitations belo
 | Client production build | `npm.cmd --prefix client run build` | Pass: compiled successfully |
 | Documentation quality check | `npm.cmd run verify:docs` | Pass: required SDLC docs, Copilot metadata, hook JSON, and PR sections |
 | Formatting/whitespace check | `git diff --check` | Pass |
-| GitHub Actions PR check | PR #2 runs `51308683742`, `51310723639`, `51320392803` | Run 1 stopped at client `npm ci` because npm 10 reported `yaml@2.9.1` missing from the existing lockfile. Run 2 exposed three Playwright failures under parallel execution; run 3 serialized browser tests but still exposed stale UI state after successful deletes. The client now updates local state after a confirmed DELETE; the full CI-configured local suite passes, remote rerun pending. |
+| GitHub Actions PR check | PR #2 runs `51308683742`, `51310723639`, `51320392803`, `51326211493` | Run 1 stopped at client `npm ci` because npm 10 reported `yaml@2.9.1` missing from the existing lockfile. Runs 2-4 reached the browser tests but exposed stale UI state after successful deletes. The latest client change normalizes item IDs when removing the deleted row; the full CI-configured local suite passes, remote rerun pending. |
 | Root dependency audit | `npm.cmd audit --json` | Blocker: 1 critical advisory |
 | Server dependency audit | `npm.cmd --prefix server audit --json` | Blocker: 16 advisories (2 critical, 7 high, 5 moderate, 2 low) |
 | Client dependency audit | `npm.cmd --prefix client audit --json` | Blocker: 56 advisories (4 critical, 29 high, 14 moderate, 9 low) |
@@ -35,5 +35,5 @@ The CI-configured full test run completed with 6 passing server unit/integration
 
 - The one-second performance target has not been measured against a defined dataset.
 - Critical dependency advisories remain. Server remediation for `sqlite3` suggests a major version change; the `react-scripts` advisories require a major frontend toolchain change.
-- GitHub Actions has not yet completed a full passing run with the latest changes. The first attempt failed during client dependency installation; the next two exposed browser-test failures. The latest client-state fix passes locally; a remote rerun is pending.
+- GitHub Actions has not yet completed a full passing run with the latest changes. The first attempt failed during client dependency installation; runs 2-4 exposed browser-test failures around deletion state. The latest ID-normalizing client fix passes locally; a remote rerun is pending.
 - Copilot assets have not been exercised in a live Copilot Agent Mode/CLI session.

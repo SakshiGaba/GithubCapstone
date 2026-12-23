@@ -13,6 +13,7 @@ Verification run for the approved implementation. See remaining limitations belo
 | Client production build | `npm.cmd --prefix client run build` | Pass: compiled successfully |
 | Documentation quality check | `npm.cmd run verify:docs` | Pass: required SDLC docs, Copilot metadata, hook JSON, and PR sections |
 | Formatting/whitespace check | `git diff --check` | Pass |
+| GitHub Actions PR check | PR #2 run `51308683742` | Initial run stopped at client `npm ci`: Node 20/npm 10 reported the existing lockfile missing `yaml@2.9.1`. Workflow updated to Node 24/npm 11; rerun pending. |
 | Root dependency audit | `npm.cmd audit --json` | Blocker: 1 critical advisory |
 | Server dependency audit | `npm.cmd --prefix server audit --json` | Blocker: 16 advisories (2 critical, 7 high, 5 moderate, 2 low) |
 | Client dependency audit | `npm.cmd --prefix client audit --json` | Blocker: 56 advisories (4 critical, 29 high, 14 moderate, 9 low) |
@@ -34,4 +35,5 @@ The full test run completed with 6 passing server unit/integration tests and 12 
 
 - The one-second performance target has not been measured against a defined dataset.
 - Critical dependency advisories remain. Server remediation for `sqlite3` suggests a major version change; the `react-scripts` advisories require a major frontend toolchain change.
-- GitHub Actions CI and the Copilot assets have not been exercised on GitHub or in a live Copilot Agent Mode/CLI session.
+- GitHub Actions has not yet completed a full verification run; the first attempt failed during client dependency installation and is being rerun with Node 24/npm 11.
+- Copilot assets have not been exercised in a live Copilot Agent Mode/CLI session.

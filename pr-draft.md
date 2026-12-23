@@ -30,7 +30,7 @@ Completes the repository's agentic SDLC workflow with role-specific Copilot asse
 - `npm.cmd run verify:docs` — passed: required SDLC documents, Copilot metadata, hook JSON, and PR sections validated.
 - `git diff --check` — passed.
 - npm audits — not clean: root 1 critical; server 16 advisories (2 critical); client 56 advisories (4 critical). Details and remediation limitations are in `verification.md`.
-- GitHub Actions has not run yet; this draft is for the branch PR, not evidence of remote CI success.
+- The initial GitHub Actions run stopped at client `npm ci` because npm 10 reported the existing lockfile missing `yaml@2.9.1`. The workflow now targets Node 24/npm 11; a fresh full run is pending.
 
 ## Known Limitations
 

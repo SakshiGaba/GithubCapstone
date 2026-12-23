@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
+const { validateItemName } = require('./item-validation');
 
 const app = express();
 app.use(cors({
@@ -11,65 +12,75 @@ app.use(cors({
 }));
 app.use(express.json());
 
-const db = new sqlite3.Database(path.join(__dirname, 'db', 'app.db'));
+const databasePath = process.env.DB_PATH || path.join(__dirname, 'db', 'app.db');
+const db = new sqlite3.Database(databasePath, (openError) => {
+  if (openError) {
+    failStartup('Could not open the database.', openError);
+    return;
+  }
+
+  db.run(
+    `CREATE TABLE IF NOT EXISTS items (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL
+    )`,
+    (error) => {
+      if (error) {
+        failStartup('Could not initialize the database.', error);
+        return;
+      }
+      startServer();
+    }
+  );
+});
+let server;
 
 function startServer() {
   const port = process.env.PORT || 5000;
-  app.listen(port, () => console.log(`Server running on http://localhost:${port}`));
+  server = app.listen(port, () => console.log(`Server running on http://localhost:${port}`));
+}
+
+function shutdown() {
+  const closeDatabase = () => {
+    db.close((error) => {
+      if (error) {
+        console.error('Could not close the database.', error);
+        process.exitCode = 1;
+      }
+    });
+  };
+
+  if (!server) {
+    closeDatabase();
+    return;
+  }
+
+  server.close((error) => {
+    if (error) {
+      console.error('Could not close the HTTP server.', error);
+      process.exitCode = 1;
+    }
+    closeDatabase();
+  });
 }
 
 function failStartup(message, error) {
   console.error(message, error);
+  process.exitCode = 1;
   db.close((closeError) => {
     if (closeError) {
       console.error('Could not close the database after startup failed.', closeError);
     }
-    process.exitCode = 1;
   });
 }
+
+process.once('SIGINT', shutdown);
+process.once('SIGTERM', shutdown);
 
 function sendDatabaseError(res, error) {
   console.error('Database operation failed.', error);
   return res.status(500).json({ error: 'Internal server error' });
 }
-
-function validateItemName(body) {
-  if (
-    !body
-    || typeof body !== 'object'
-    || Array.isArray(body)
-    || !Object.prototype.hasOwnProperty.call(body, 'name')
-  ) {
-    return { error: 'Name is required' };
-  }
-  if (typeof body.name !== 'string') {
-    return { error: 'Name must be a string' };
-  }
-
-  const name = body.name.trim();
-  if (!name) {
-    return { error: 'Name is required' };
-  }
-  if (name.length > 200) {
-    return { error: 'Name must be 200 characters or fewer' };
-  }
-
-  return { name };
-}
-
-db.run(
-  `CREATE TABLE IF NOT EXISTS items (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL
-  )`,
-  (error) => {
-    if (error) {
-      failStartup('Could not initialize the database.', error);
-      return;
-    }
-    startServer();
-  }
-);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });

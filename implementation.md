@@ -10,14 +10,19 @@ Implement the confirmed item-list story with robust input handling, safe API fai
 
 ## Changes made
 
-- `server/index.js` validates request body shape and item names, logs SQLite errors without returning internal details, handles schema initialization failure, and allows CORS only from the local client origin.
+- `server/index.js` initializes SQLite with explicit open/schema failure handling, closes the HTTP server and database on shutdown, logs SQLite errors without returning internal details, and allows CORS only from the local client origin.
+- `server/item-validation.js` contains the shared request-name validator used by the API and its unit tests.
 - `client/src/App.js` checks API status and response shape, reports validation messages, and keeps server error details out of the UI.
-- `tests/app.spec.js` covers missing and non-string values, length boundaries, persistence after page reload, list-load failure, and CORS in addition to the existing flows.
+- `server/item-validation.test.js` covers name type, whitespace, and length boundaries.
+- `server/server.integration.test.js` verifies persistence across a server restart and safe handling of database query and startup failures.
+- `scripts/verify-docs.js` validates required SDLC deliverables, Copilot metadata, hook JSON, and PR sections.
+- `.github/workflows/ci.yml` runs tests, the production client build, and documentation checks on PRs and pushes to `main`.
+- `.github/agents/`, `.github/instructions/`, `.github/skills/`, `.github/prompts/`, and `.github/hooks/` now contain role-specific workflows, scoped guidance, reusable skills, prompt entry points, and a safe session-start reminder.
 
 ## Validation
 
-See `verification.md` for test, build, and dependency-audit results.
+See `verification.md` for test, build, documentation-check, and dependency-audit results.
 
 ## Deviations and decisions
 
-The persistence test verifies availability after page reload, not after restarting the server. A dedicated restart test and a measurable performance test remain follow-up work.
+Server-restart persistence and database failure handling now have process-level integration tests. The one-second performance target remains unmeasured. The Copilot assets have not been tested inside an authenticated VS Code/Copilot CLI session.

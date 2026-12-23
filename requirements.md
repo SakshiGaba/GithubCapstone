@@ -2,7 +2,7 @@
 
 ## Status and source
 
-Approved for implementation. The user confirmed the existing story in `agents/userstory.md` as the source for this capstone. It is an item-list app story; it does not specify a separate documentation-sync feature.
+Approved for implementation. The user confirmed `agents/userstory.docx` as the source for this capstone. It is an item-list app story; it does not specify a separate documentation-sync feature.
 
 ### User story
 
@@ -31,12 +31,12 @@ As a user of the app, I want to view, add, and delete items in a list, so that I
 
 ## Acceptance criteria
 
-- [ ] Existing items are displayed when the app loads.
-- [ ] A valid item can be added and remains after a server restart.
-- [ ] Empty, whitespace-only, non-string, and over-200-character names are rejected with a clear client error.
-- [ ] An existing item can be deleted.
-- [ ] Deleting an unknown item returns `404` without crashing the app.
-- [ ] API/database failures produce a safe response and a friendly UI message.
+- [x] Existing items are displayed when the app loads.
+- [x] A valid item can be added and remains after a server restart.
+- [x] Empty, whitespace-only, non-string, and over-200-character names are rejected with a clear client error.
+- [x] An existing item can be deleted.
+- [x] Deleting an unknown item returns `404` without crashing the app.
+- [x] API/database failures produce a safe response and a friendly UI message.
 
 ## Open questions
 

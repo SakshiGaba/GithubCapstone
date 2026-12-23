@@ -2,11 +2,11 @@
 
 ## Current stage
 
-Verification and PR preparation complete.
+PR preparation. Local verification is complete; no PR has been opened.
 
 ## Status
 
-The source story is `agents/userstory.md`. Requirements, architecture, design review, and implementation plan were approved; implementation, review, and verification are complete.
+The source story is `agents/userstory.docx`. Requirements, architecture, design review, and implementation plan were approved; implementation, structured review, and local verification are complete.
 
 ## Approvals
 
@@ -15,14 +15,15 @@ The source story is `agents/userstory.md`. Requirements, architecture, design re
 - Design review: Approved
 - Implementation plan: Approved
 - Code review: Complete
-- Verification: Complete with limitations documented
+- Verification: Complete locally with limitations documented
 
 ## Next action
 
-Human review of `pr-draft.md`; no PR has been opened.
+Open a PR using `pr-draft.md`, then review GitHub Actions results and request human review. Do not merge until the release blockers below are resolved.
 
 ## Outstanding blockers
 
+- Seven critical dependency advisories remain across the npm dependency trees; see `verification.md`.
 - The one-second performance target needs a measurable dataset and environment.
-- Dependency advisories and the test limitations in `verification.md` remain open.
+- GitHub Actions and Copilot customizations have not been exercised remotely/in a live Copilot session.
 - "Automated Documentation Sync" is the capstone exercise label; the confirmed user story itself describes the existing item-list app.

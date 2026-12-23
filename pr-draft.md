@@ -2,45 +2,49 @@
 
 ## Summary
 
-Hardens the item-list app's API validation, database error handling, client failure states, and local CORS policy. Adds edge-case coverage and prepares the repository's Agentic SDLC artifacts for the confirmed user story.
+Completes the repository's agentic SDLC workflow with role-specific Copilot assets, approval gates, reproducible verification, and a required PR template. It also hardens the confirmed item-list app and adds process-level tests; the story remains distinct from the capstone's "Automated Documentation Sync" label.
 
 ## Changes Made
 
-- `.github/copilot-instructions.md` — added stage-gate and accuracy guidance for Copilot.
-- `README.md` — documented the capstone workflow and clarified the existing app/story relationship.
-- `requirements.md` — recorded the confirmed story, requirements, assumptions, and acceptance criteria.
-- `architecture.md` — documented components, API contract, data flow, and technology choices.
-- `design-review.md` — recorded risks, decisions, outcomes, and approval.
-- `impl-plan.md` — listed implementation tasks, dependencies, and completion status.
-- `implementation.md` — summarized approved code changes and remaining verification limits.
-- `code-review.md` — recorded findings across correctness, security, error handling, tests, clarity, DRY, and dependency safety.
-- `verification.md` — recorded Playwright, build, whitespace, and dependency-audit evidence.
-- `sdlc-state.md` — updated current stage and remaining blockers.
-- `CHANGELOG.md` — recorded the implementation changes.
-- `pr-draft.md` — filled the required PR description sections and reviewer checklist.
-- `requirements.txt`, `requirements-dev.txt` — clarified that app dependencies are managed by npm.
-- `server/index.js` — validated input types, sanitized database errors, handled initialization failures, and restricted CORS.
-- `client/src/App.js` — handled unsuccessful or malformed API responses with friendly errors.
-- `tests/app.spec.js` — added input, length, persistence, failure-state, and CORS coverage; test-created items are cleaned up.
+- `.github/agents/architecture-specialist.agent.md`, `code-review-specialist.agent.md`, `design-review-specialist.agent.md`, `implementation-specialist.agent.md`, `planning-specialist.agent.md`, `playwright-testing-specialist.agent.md`, `pr-specialist.agent.md`, `requirements-specialist.agent.md`, `sdlc-orchestrator.agent.md`, `verification-specialist.agent.md` — replace agent stubs with role instructions, metadata, tools, stage gates, and review responsibilities.
+- `.github/instructions/architecture.instructions.md`, `design-review.instructions.md`, `implementation.instructions.md`, `planning.instructions.md`, `playwright.instructions.md`, `requirements.instructions.md` — add file-scoped instructions and approval/verification guidance.
+- `.github/skills/pr-preparation/SKILL.md`, `requirements-clarification/SKILL.md`, `sdlc-stage-gates/SKILL.md`, `verification/SKILL.md` — add reusable requirements, stage-gate, verification, and PR workflows.
+- `.github/prompts/architecture.prompt.md`, `design-review.prompt.md`, `pr-draft.prompt.md`, `requirements.prompt.md`, `verification.prompt.md` — add reusable stage entry points.
+- `.github/hooks/capstone-demo.json` — add a non-approving session-start reminder.
+- `.github/workflows/ci.yml` — run tests, client build, and documentation checks for PRs and pushes to `main`.
+- `.gitignore`, `.mcp.json`, `All`, `.github/hooks/scripts/.gitkeep`, `.github/skills/.gitkeep`, `browser_tests/.gitkeep`, `instance/.gitkeep`, `readinglog/.gitkeep`, `requirements.txt`, `requirements-dev.txt` — retain the branch's initial workspace scaffolding, ignore rules, and placeholders.
+- `.github/copilot-instructions.md`, `README.md`, `requirements.md`, `architecture.md`, `design-review.md`, `impl-plan.md`, `implementation.md`, `code-review.md`, `verification.md`, `sdlc-state.md` — reconcile the story source and record approvals, decisions, test evidence, scope, and blockers.
+- `CHANGELOG.md`, `pr-draft.md` — record the completed workflow changes and required PR content.
+- `package.json`, `server/package.json` — expose server unit/integration tests, full verification, and documentation-check scripts.
+- `server/index.js` — handle database open/schema failures explicitly, close database/server on shutdown, and use the shared validator.
+- `server/item-validation.js`, `server/item-validation.test.js` — isolate and unit-test item-name validation.
+- `server/server.integration.test.js` — test persistence across server restart and safe database startup/query failures.
+- `scripts/verify-docs.js` — validate required SDLC documents, Copilot metadata, hook JSON, and PR sections.
+- `agents/userstory.docx` — retain the confirmed Word-format story source.
+- `client/src/App.js`, `tests/app.spec.js`, dependency manifests/lockfiles — retain the previously implemented client error handling, Playwright cases, and npm dependency graph from the earlier commits on this branch.
 
 ## Test Evidence
 
-- `npm.cmd --prefix .\GithubCapstone test` — 12 passed.
-- `npm.cmd --prefix .\GithubCapstone\client run build` — compiled successfully.
+- `npm.cmd test` — passed: 6 server unit/integration tests and 12 Playwright tests.
+- `npm.cmd --prefix client run build` — passed: production build compiled.
+- `npm.cmd run verify:docs` — passed: required SDLC documents, Copilot metadata, hook JSON, and PR sections validated.
 - `git diff --check` — passed.
-- Dependency audits returned nonzero due to the advisories listed in `verification.md`.
+- npm audits — not clean: root 1 critical; server 16 advisories (2 critical); client 56 advisories (4 critical). Details and remediation limitations are in `verification.md`.
+- GitHub Actions has not run yet; this draft is for the branch PR, not evidence of remote CI success.
 
 ## Known Limitations
 
-- The one-second performance target is not measured.
-- The persistence test covers page reload, not a server restart.
-- Database failure paths are not exercised with failure injection.
-- Dependency advisories remain; remediation paths may require major dependency/toolchain upgrades.
+- Seven critical dependency advisories remain. Fixing them requires major dependency/toolchain upgrades, including `sqlite3` and the Create React App toolchain.
+- The one-second performance target has not been measured against a defined dataset.
+- Copilot files passed structural checks but have not been exercised in a live VS Code/Copilot CLI session; remote GitHub Actions results are pending.
+- Hosting and production deployment are out of scope.
 
 ## Reviewer Checklist
 
-- [ ] Requirements and implementation are aligned.
-- [ ] Security and error handling have been reviewed.
-- [ ] Relevant tests pass and evidence is included.
-- [ ] Documentation and changelog are complete.
-- [ ] Known limitations are accurately described.
+- [ ] Confirm requirements and implementation match the approved item-list story.
+- [ ] Review the custom agent, instruction, skill, prompt, hook, and CI formats in the intended Copilot/GitHub environments.
+- [ ] Confirm CI is green and inspect test evidence.
+- [ ] Review database startup/shutdown and safe failure behavior.
+- [ ] Agree on and complete remediation for the seven critical dependency advisories before production merge.
+- [ ] Define and measure the one-second performance target or explicitly defer it.
+- [ ] Confirm the changelog and known limitations are accurate.

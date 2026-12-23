@@ -72,4 +72,3 @@ flowchart LR
 
 - Intended for a single user and low write concurrency.
 - The one-second list-load target needs a defined dataset and measured verification.
-- The one-second list-load target needs a defined dataset and measured verification.

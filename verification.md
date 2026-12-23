@@ -8,12 +8,14 @@ Verification run for the approved implementation. See remaining limitations belo
 
 | Check | Command | Result |
 |---|---|---|
-| Playwright end-to-end suite | `npm.cmd --prefix .\GithubCapstone test` | Pass: 12 tests |
-| Client production build | `npm.cmd --prefix .\GithubCapstone\client run build` | Pass: compiled successfully |
+| Server unit and integration suite | `npm.cmd --prefix server test` | Pass: 6 tests, including server-restart persistence and database startup/query failures |
+| Full server and browser test suite | `npm.cmd test` | Pass: 6 server tests and 12 Playwright tests |
+| Client production build | `npm.cmd --prefix client run build` | Pass: compiled successfully |
+| Documentation quality check | `npm.cmd run verify:docs` | Pass: required SDLC docs, Copilot metadata, hook JSON, and PR sections |
 | Formatting/whitespace check | `git diff --check` | Pass |
-| Root dependency audit | `npm.cmd --prefix .\GithubCapstone audit --json` | Review required: 1 critical advisory |
-| Server dependency audit | `npm.cmd --prefix .\GithubCapstone\server audit --json` | Review required: 16 advisories (2 critical, 7 high, 5 moderate, 2 low) |
-| Client dependency audit | `npm.cmd --prefix .\GithubCapstone\client audit --json` | Review required: 56 advisories (4 critical, 29 high, 14 moderate, 9 low) |
+| Root dependency audit | `npm.cmd audit --json` | Blocker: 1 critical advisory |
+| Server dependency audit | `npm.cmd --prefix server audit --json` | Blocker: 16 advisories (2 critical, 7 high, 5 moderate, 2 low) |
+| Client dependency audit | `npm.cmd --prefix client audit --json` | Blocker: 56 advisories (4 critical, 29 high, 14 moderate, 9 low) |
 
 ## Documentation quality
 
@@ -22,14 +24,14 @@ Verification run for the approved implementation. See remaining limitations belo
 - [x] Design decisions, risks, and blockers are recorded.
 - [x] Implementation plan reflects dependencies and completed work.
 - [x] PR draft includes required sections and available test evidence.
+- [x] Copilot agent/instruction/skill/prompt metadata and hook JSON pass structural checks.
 
 ## Results
 
-The Playwright run completed with 12 passing tests. The production client build compiled successfully. The dependency audits exit nonzero because advisories remain; they are recorded rather than hidden.
+The full test run completed with 6 passing server unit/integration tests and 12 passing Playwright tests. The production client build and documentation checks passed. The dependency audits report seven critical advisories overall and exit nonzero; they are recorded rather than hidden.
 
 ## Outstanding issues
 
 - The one-second performance target has not been measured against a defined dataset.
-- Persistence is verified after page reload, not after restarting the server process.
-- Database initialization/query failure handling is implemented but not tested through failure injection.
-- Dependency advisories remain. Server remediation for `sqlite3` suggests a major version change; `react-scripts` remediation also requires a major toolchain change. Review upgrade paths separately.
+- Critical dependency advisories remain. Server remediation for `sqlite3` suggests a major version change; the `react-scripts` advisories require a major frontend toolchain change.
+- GitHub Actions CI and the Copilot assets have not been exercised on GitHub or in a live Copilot Agent Mode/CLI session.

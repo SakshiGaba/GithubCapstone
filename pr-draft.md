@@ -29,14 +29,15 @@ Completes the repository's agentic SDLC workflow with role-specific Copilot asse
 - `npm.cmd --prefix client run build` — passed: production build compiled.
 - `npm.cmd run verify:docs` — passed: required SDLC documents, Copilot metadata, hook JSON, and PR sections validated.
 - `git diff --check` — passed.
+- [GitHub Actions run 9](https://github.com/SakshiGaba/GithubCapstone/actions/runs/51335368109) — passed on commit `e72d62e`: tests, client build, and documentation checks.
 - npm audits — not clean: root 1 critical; server 16 advisories (2 critical); client 56 advisories (4 critical). Details and remediation limitations are in `verification.md`.
-- GitHub Actions run 1 stopped at client `npm ci` because npm 10 reported the existing lockfile missing `yaml@2.9.1`. Runs 2-8 reached browser tests but failed deletion assertions. Run 8 artifacts show the app correctly unmounts `.item-list` when deletion leaves no rows; tests now assert the deleted row is absent. The local fix passes; remote CI still reflects the earlier commit.
+- Runs 1-8 failed during dependency setup or browser assertions. Run 8 artifacts showed that deleting the final item correctly unmounts `.item-list`; the tests now assert that the specific row disappears.
 
 ## Known Limitations
 
 - Seven critical dependency advisories remain. Fixing them requires major dependency/toolchain upgrades, including `sqlite3` and the Create React App toolchain.
 - The one-second performance target has not been measured against a defined dataset.
-- Copilot files passed structural checks but have not been exercised in a live VS Code/Copilot CLI session; the latest CI assertion fix has not been run remotely.
+- Copilot files passed structural checks but have not been exercised in a live VS Code/Copilot CLI session.
 - Hosting and production deployment are out of scope.
 
 ## Reviewer Checklist

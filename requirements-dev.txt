@@ -1,1 +1,2 @@
-# Development-only Python dependencies will be listed here.
+# No Python development dependencies are defined for the current Node.js/React app.
+# App tooling is managed through npm package manifests.

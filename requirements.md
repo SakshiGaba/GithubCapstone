@@ -17,7 +17,7 @@ As a user of the app, I want to view, add, and delete items in a list, so that I
 
 ## Non-functional requirements
 
-1. **Performance:** The list should load in under one second for a typical small list. This target still needs measurement.
+1. **Performance:** All rows in a 100-item list should render in Chromium in under one second from page navigation, using the CI environment (Node 24, local SQLite, and GitHub Actions `ubuntu-latest`).
 2. **Input handling:** Reject empty or whitespace-only names and names longer than 200 characters. Validate request types before using string operations.
 3. **Reliability:** API and database failures must not crash the app; the UI should show a friendly error.
 4. **Data persistence:** Store items in SQLite rather than process memory.
@@ -40,4 +40,4 @@ As a user of the app, I want to view, add, and delete items in a list, so that I
 
 ## Open questions
 
-- Confirm the one-second performance target with a measurable list size and test environment before treating it as a release threshold.
+- None. The performance threshold is defined as 100 saved items rendered in under one second in the CI Chromium environment.

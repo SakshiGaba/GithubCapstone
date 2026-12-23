@@ -25,18 +25,19 @@ Completes the repository's agentic SDLC workflow with role-specific Copilot asse
 
 ## Test Evidence
 
-- `CI=true DB_PATH=<fresh SQLite file> npm.cmd test` — passed locally: 6 server unit/integration tests and 13 Playwright tests, including the stale-response regression, against an empty database.
+- `CI=true DB_PATH=<fresh SQLite file> npm.cmd test` — passed locally: 6 server unit/integration tests and 14 Playwright tests, including the stale-response regression and 100-item performance threshold, against an empty database.
+- 100-item performance test — passed locally at 513 ms in the full suite (649 ms in a separate run); GitHub Actions confirmation is pending.
 - `npm.cmd --prefix client run build` — passed: production build compiled.
 - `npm.cmd run verify:docs` — passed: required SDLC documents, Copilot metadata, hook JSON, and PR sections validated.
 - `git diff --check` — passed.
-- [GitHub Actions run 10](https://github.com/SakshiGaba/GithubCapstone/actions/runs/51335913266) — passed on commit `4a916e0`: tests, client build, and documentation checks.
-- npm audits — not clean: root 1 critical; server 16 advisories (2 critical); client 56 advisories (4 critical). Details and remediation limitations are in `verification.md`.
+- [GitHub Actions run 11](https://github.com/SakshiGaba/GithubCapstone/actions/runs/51335913266) — passed on commit `54dcdfd`, before the current local changes.
+- Current npm audits: root 0 advisories; server 3 advisories (1 high, 2 moderate); client 38 advisories (19 high, 10 moderate, 9 low). There are zero critical advisories; details are in `verification.md`.
 - Runs 1-8 failed during dependency setup or browser assertions. Run 8 artifacts showed that deleting the final item correctly unmounts `.item-list`; the tests now assert that the specific row disappears.
 
 ## Known Limitations
 
-- Seven critical dependency advisories remain. Fixing them requires major dependency/toolchain upgrades, including `sqlite3` and the Create React App toolchain.
-- The one-second performance target has not been measured against a defined dataset.
+- Noncritical dependency advisories remain: server 3 (1 high, 2 moderate) and client 38 (19 high, 10 moderate, 9 low). The user accepted these findings for merge; reassess them before production deployment.
+- The 100-item one-second performance target passes locally; confirmation in GitHub Actions is pending.
 - Copilot files passed structural checks but have not been exercised in a live VS Code/Copilot CLI session.
 - Hosting and production deployment are out of scope.
 
@@ -46,6 +47,6 @@ Completes the repository's agentic SDLC workflow with role-specific Copilot asse
 - [ ] Review the custom agent, instruction, skill, prompt, hook, and CI formats in the intended Copilot/GitHub environments.
 - [ ] Confirm CI is green and inspect test evidence.
 - [ ] Review database startup/shutdown and safe failure behavior.
-- [ ] Agree on and complete remediation for the seven critical dependency advisories before production merge.
-- [ ] Define and measure the one-second performance target or explicitly defer it.
+- [ ] Confirm the remaining dependency advisories and the user's acceptance are understood; reassess before production deployment.
+- [ ] Confirm the 100-item performance threshold passes in GitHub Actions.
 - [ ] Confirm the changelog and known limitations are accurate.

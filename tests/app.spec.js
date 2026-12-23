@@ -200,3 +200,28 @@ test('allows cross-origin requests only from the local client', async ({ request
   });
   expect(blocked.headers()['access-control-allow-origin']).toBeUndefined();
 });
+
+test('renders a 100-item list in under one second', async ({ page, request }) => {
+  const prefix = `Performance Item ${Date.now()} `;
+  const itemIds = [];
+
+  try {
+    for (let index = 0; index < 100; index += 1) {
+      const response = await request.post(apiUrl, {
+        data: { name: `${prefix}${index}` },
+      });
+      expect(response.status()).toBe(201);
+      itemIds.push((await response.json()).id);
+    }
+
+    const startedAt = Date.now();
+    await page.goto('/');
+    await expect(page.locator('li', { hasText: prefix })).toHaveCount(100);
+    const loadDuration = Date.now() - startedAt;
+
+    console.log(`100-item list rendered in ${loadDuration}ms`);
+    expect(loadDuration).toBeLessThan(1000);
+  } finally {
+    await Promise.all(itemIds.map((id) => request.delete(`${apiUrl}/${id}`)));
+  }
+});

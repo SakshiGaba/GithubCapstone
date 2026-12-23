@@ -2,7 +2,7 @@
 
 ## Current stage
 
-PR review. Draft PR #2 remains open with an updated description. Run 8 traces identified why browser deletion tests failed: after the last row is deleted, the app unmounts `.item-list` and renders its empty state, but tests expected that list locator to remain. The tests now assert that the specific deleted row disappears; GitHub Actions runs 9 and 10 passed.
+PR #2 is closed, draft, and unmerged. Run 8 traces identified why browser deletion tests failed: after the last row is deleted, the app unmounts `.item-list` and renders its empty state, but tests expected that list locator to remain. The tests now assert that the specific deleted row disappears; GitHub Actions run 11 passed on the prior commit. Local dependency remediation and the 100-item performance test are not yet pushed.
 
 ## Status
 
@@ -15,16 +15,16 @@ The source story is `agents/userstory.docx`. Requirements, architecture, design 
 - Design review: Approved
 - Implementation plan: Approved
 - Code review: Complete
-- Verification: Complete locally with limitations documented
+- Verification: Complete locally for the current worktree; current GitHub Actions result pending
 
 ## Next action
 
-Await human review. Keep PR #2 open and in draft until its dependency and performance limitations are addressed or explicitly accepted.
+The user accepted the remaining noncritical dependency advisories for merge. Push the verified changes, reopen PR #2, and wait for current CI and any required reviews before merging.
 
 ## Outstanding blockers
 
-- Seven critical dependency advisories remain across the npm dependency trees; see `verification.md`.
-- The one-second performance target needs a measurable dataset and environment.
-- GitHub Actions run 10 passed. Seven critical dependency advisories, the unmeasured performance target, and live Copilot-session validation remain open; see `verification.md`.
+- Critical dependency advisories are resolved. The user accepted the remaining server/client findings for merge; they remain deployment risks. See `verification.md`.
+- The 100-item target passed locally at 513 ms; GitHub Actions confirmation is pending.
+- GitHub Actions run 11 passed before the latest local updates. Live Copilot-session validation remains outstanding; see `verification.md`.
 - Copilot customizations have not been exercised in a live Copilot session.
 - "Automated Documentation Sync" is the capstone exercise label; the confirmed user story itself describes the existing item-list app.

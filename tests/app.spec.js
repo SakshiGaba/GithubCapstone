@@ -1,5 +1,18 @@
 const { test, expect } = require('@playwright/test');
 
+const apiUrl = 'http://localhost:5000/api/items';
+
+async function deleteItemFromPage(page, row) {
+  const responsePromise = page.waitForResponse((response) => (
+    response.request().method() === 'DELETE'
+    && new URL(response.url()).pathname.startsWith('/api/items/')
+  ));
+  await row.getByRole('button', { name: 'Delete' }).click();
+  const response = await responsePromise;
+  expect(response.status()).toBe(200);
+  expect(await response.json()).toMatchObject({ deleted: 1 });
+}
+
 test('homepage loads with heading', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText('Items');
@@ -15,7 +28,7 @@ test('can add a new item', async ({ page }) => {
   await expect(page.locator('.item-list')).toContainText(uniqueName);
 
   const row = page.locator('li', { hasText: uniqueName });
-  await row.getByRole('button', { name: 'Delete' }).click();
+  await deleteItemFromPage(page, row);
   await expect(page.locator('.item-list')).not.toContainText(uniqueName);
 });
 
@@ -28,7 +41,7 @@ test('can delete an item', async ({ page }) => {
   await expect(page.locator('.item-list')).toContainText(uniqueName);
 
   const row = page.locator('li', { hasText: uniqueName });
-  await row.locator('button:has-text("Delete")').click();
+  await deleteItemFromPage(page, row);
 
   await expect(page.locator('.item-list')).not.toContainText(uniqueName);
 });
@@ -53,7 +66,7 @@ test('cannot add an empty item', async ({ page }) => {
 });
 
 test('deleting a non-existent item returns 404', async ({ request }) => {
-  const response = await request.delete('/api/items/999999');
+  const response = await request.delete(`${apiUrl}/999999`);
   expect(response.status()).toBe(404);
 
   const body = await response.json();
@@ -61,7 +74,7 @@ test('deleting a non-existent item returns 404', async ({ request }) => {
 });
 
 test('rejects a request without a name', async ({ request }) => {
-  const response = await request.post('/api/items', { data: {} });
+  const response = await request.post(apiUrl, { data: {} });
 
   expect(response.status()).toBe(400);
   const body = await response.json();
@@ -69,7 +82,7 @@ test('rejects a request without a name', async ({ request }) => {
 });
 
 test('rejects a non-string item name', async ({ request }) => {
-  const response = await request.post('/api/items', { data: { name: 42 } });
+  const response = await request.post(apiUrl, { data: { name: 42 } });
 
   expect(response.status()).toBe(400);
   const body = await response.json();
@@ -78,18 +91,18 @@ test('rejects a non-string item name', async ({ request }) => {
 
 test('accepts an item name with 200 characters', async ({ request }) => {
   const name = 'x'.repeat(200);
-  const response = await request.post('/api/items', { data: { name } });
+  const response = await request.post(apiUrl, { data: { name } });
 
   expect(response.status()).toBe(201);
   const item = await response.json();
   expect(item.name).toBe(name);
 
-  const deleteResponse = await request.delete(`/api/items/${item.id}`);
+  const deleteResponse = await request.delete(`${apiUrl}/${item.id}`);
   expect(deleteResponse.status()).toBe(200);
 });
 
 test('rejects item names longer than 200 characters', async ({ request }) => {
-  const response = await request.post('/api/items', {
+  const response = await request.post(apiUrl, {
     data: { name: 'x'.repeat(201) },
   });
 
@@ -110,7 +123,7 @@ test('items remain available after reloading the page', async ({ page }) => {
   await expect(page.locator('.item-list')).toContainText(uniqueName);
 
   const row = page.locator('li', { hasText: uniqueName });
-  await row.getByRole('button', { name: 'Delete' }).click();
+  await deleteItemFromPage(page, row);
   await expect(page.locator('.item-list')).not.toContainText(uniqueName);
 });
 

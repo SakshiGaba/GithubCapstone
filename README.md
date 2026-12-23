@@ -82,7 +82,7 @@ Run server unit and integration tests plus the Playwright end-to-end suite:
 npm test
 ```
 
-Playwright's config (`playwright.config.js`) starts the server and client for the browser suite. Run the production client build and documentation checks with:
+Playwright's config (`playwright.config.js`) starts the server and client for the browser suite. CI runs browser tests serially because they share the SQLite database. Run the production client build and documentation checks with:
 
 ```bash
 npm --prefix client run build

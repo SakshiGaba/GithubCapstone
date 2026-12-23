@@ -1,0 +1,2 @@
+# No Python runtime dependencies are defined for the current Node.js/React app.
+# App dependencies are managed through the root, client, and server package.json files.

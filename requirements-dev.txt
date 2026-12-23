@@ -1,0 +1,2 @@
+# No Python development dependencies are defined for the current Node.js/React app.
+# App tooling is managed through npm package manifests.

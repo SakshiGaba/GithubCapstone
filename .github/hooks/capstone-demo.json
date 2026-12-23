@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "prompt",
+        "prompt": "Read .github/copilot-instructions.md and sdlc-state.md. Briefly identify the current SDLC stage, required approved inputs, and any blocker. Do not edit files, run commands, approve tools, or advance the workflow unless the user asks."
+      }
+    ]
+  }
+}

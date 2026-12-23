@@ -1,6 +1,12 @@
-# My App
+# GitHub Copilot Capstone: Automated Documentation Sync
 
-A simple full-stack project:
+This repository contains a full-stack sample app and a human-approved, agentic SDLC workflow. The capstone exercise takes a user story through requirements, architecture, design review, planning, implementation, code review, verification, and a pull request.
+
+The user confirmed `agents/userstory.docx` as the story source. It describes an item-list app; "Automated Documentation Sync" is the capstone exercise label, not a feature requirement in that story.
+
+## Existing sample app
+
+The repository includes a simple full-stack project:
 - **Frontend:** React
 - **Backend:** Node.js + Express
 - **Database:** SQLite
@@ -10,13 +16,17 @@ A simple full-stack project:
 ## Project structure
 
 ```
-my-app/
-├── client/          # React frontend (create-react-app style)
-├── server/          # Express backend
+.
+├── .github/         # Copilot agents, instructions, skills, prompts, hooks, and CI
+├── agents/           # Existing sample-app story and review artifacts
+├── client/           # React frontend (create-react-app style)
+├── server/           # Express backend
 │   └── db/          # SQLite database file is created here at runtime
-├── tests/           # Playwright end-to-end tests
+├── tests/            # Playwright end-to-end tests
+├── scripts/          # Documentation quality check
 ├── playwright.config.js
-└── package.json     # root scripts to run everything together
+├── package.json      # root scripts to run everything together
+└── *.md             # capstone SDLC deliverables
 ```
 
 ## Setup
@@ -58,21 +68,26 @@ npm run server   # starts Express with nodemon (auto-restart)
 npm run client   # starts React dev server
 ```
 
-## Running tests (Playwright)
+## Running verification
 
 Install browsers once (first time only):
 
 ```bash
-npx playwright install
+npx playwright install chromium
 ```
 
-Run the test suite:
+Run server unit and integration tests plus the Playwright end-to-end suite:
 
 ```bash
 npm test
 ```
 
-Playwright's config (`playwright.config.js`) is set up to automatically start both the server and client for you before running tests, so you don't need to have `npm run dev` running separately. It will reuse them if they're already running.
+Playwright's config (`playwright.config.js`) starts the server and client for the browser suite. CI runs browser tests serially because they share the SQLite database. Run the production client build and documentation checks with:
+
+```bash
+npm --prefix client run build
+npm run verify:docs
+```
 
 To view a visual HTML report of the last test run:
 
@@ -99,3 +114,19 @@ npm run build
 ```
 
 The output goes to `client/build/`. You can then serve it with any static file server, or configure Express to serve it directly (add `express.static` in `server/index.js` pointing at `../client/build`).
+
+## Agentic SDLC workflow
+
+1. Confirm the source user story and record clarified requirements in `requirements.md`.
+2. Propose the architecture in `architecture.md`, then record review decisions in `design-review.md`.
+3. Break the approved design into dependency-ordered tasks in `impl-plan.md`.
+4. Implement only after human approval; record the work in `implementation.md`.
+5. Complete the checklist in `code-review.md`, run the checks in `verification.md`, then prepare `pr-draft.md`.
+
+Workflow assets live in `.github/agents/`, `.github/instructions/`, `.github/skills/`, `.github/prompts/`, and `.github/hooks/`. Select a specialist custom agent in Copilot Chat, or start with the SDLC Orchestrator. Skills contain the reusable stage workflows; prompt files are optional convenience entry points. The session-start hook only reminds Copilot of the current stage and does not approve tools or make edits.
+
+Human approval is required at stage gates. Documents remain pending until their required inputs and reviews are available. The included GitHub Actions workflow runs tests, a client build, and the documentation check on pull requests.
+
+## Current status
+
+The confirmed story is implemented. Verification evidence and any remaining limitations are tracked in `verification.md` and `sdlc-state.md`; do not treat a PR as production-ready while a material blocker remains.

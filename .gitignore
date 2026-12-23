@@ -4,3 +4,10 @@ client/build/
 test-results/
 playwright-report/
 .env
+.venv/
+__pycache__/
+*.py[cod]
+instance/*
+!instance/.gitkeep
+readinglog/*
+!readinglog/.gitkeep

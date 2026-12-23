@@ -7,7 +7,10 @@
     "client": "npm --prefix client start",
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "install-all": "npm install && npm --prefix server install && npm --prefix client install",
-    "test": "npx playwright test"
+    "test:unit": "npm --prefix server test",
+    "test:e2e": "npx playwright test",
+    "test": "npm run test:unit && npm run test:e2e",
+    "verify:docs": "node scripts/verify-docs.js"
   },
   "devDependencies": {
     "@playwright/test": "^1.47.0",

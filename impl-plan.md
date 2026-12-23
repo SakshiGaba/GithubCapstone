@@ -38,4 +38,4 @@ The application plan was approved by the user and completed. The user then reque
 - Critical dependency advisories remain; major upgrades are outside the approved app-change scope and need a reviewed remediation plan.
 - The one-second performance target remains unmeasured.
 - Copilot customizations are structurally checked but have not been exercised in a live Copilot Agent Mode/CLI session.
-- GitHub Actions has not yet passed with the latest changes: npm 10 initially rejected the client lockfile, and a Node 24 run exposed parallel Playwright delete/not-found failures. The CI-configured local suite passes with serial browser tests; remote rerun pending.
+- GitHub Actions has not yet passed with the latest changes: npm 10 initially rejected the client lockfile, and subsequent runs exposed stale UI state after successful deletes. The client-state fix passes the CI-configured local suite; remote rerun pending.

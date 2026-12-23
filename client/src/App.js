@@ -74,7 +74,8 @@ function App() {
         return;
       }
 
-      await loadItems();
+      setItems((currentItems) => currentItems.filter((item) => item.id !== id));
+      setError('');
     } catch {
       setError('Something went wrong. Please try again.');
     }

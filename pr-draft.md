@@ -30,13 +30,13 @@ Completes the repository's agentic SDLC workflow with role-specific Copilot asse
 - `npm.cmd run verify:docs` — passed: required SDLC documents, Copilot metadata, hook JSON, and PR sections validated.
 - `git diff --check` — passed.
 - npm audits — not clean: root 1 critical; server 16 advisories (2 critical); client 56 advisories (4 critical). Details and remediation limitations are in `verification.md`.
-- GitHub Actions run 1 stopped at client `npm ci` because npm 10 reported the existing lockfile missing `yaml@2.9.1`. Run 2 installed dependencies but failed three Playwright delete/not-found tests under parallel execution. The latest changes serialize CI browser tests, disable stale-server reuse in CI, and target API checks directly at the backend. Local CI-configured verification passes; remote rerun pending.
+- GitHub Actions run 1 stopped at client `npm ci` because npm 10 reported the existing lockfile missing `yaml@2.9.1`. Runs 2 and 3 reached the browser tests but still exposed stale UI state after successful deletes. The client now removes items from local state only after the backend confirms deletion; the full CI-configured local suite passes, remote rerun pending.
 
 ## Known Limitations
 
 - Seven critical dependency advisories remain. Fixing them requires major dependency/toolchain upgrades, including `sqlite3` and the Create React App toolchain.
 - The one-second performance target has not been measured against a defined dataset.
-- Copilot files passed structural checks but have not been exercised in a live VS Code/Copilot CLI session; remote GitHub Actions results for the latest changes are pending.
+- Copilot files passed structural checks but have not been exercised in a live VS Code/Copilot CLI session; remote GitHub Actions results for the latest client-state fix are pending.
 - Hosting and production deployment are out of scope.
 
 ## Reviewer Checklist

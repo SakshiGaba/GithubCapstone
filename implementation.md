@@ -12,7 +12,7 @@ Implement the confirmed item-list story with robust input handling, safe API fai
 
 - `server/index.js` initializes SQLite with explicit open/schema failure handling, closes the HTTP server and database on shutdown, logs SQLite errors without returning internal details, and allows CORS only from the local client origin.
 - `server/item-validation.js` contains the shared request-name validator used by the API and its unit tests.
-- `client/src/App.js` checks API status and response shape, reports validation messages, and keeps server error details out of the UI.
+- `client/src/App.js` checks API status and response shape, reports validation messages, keeps server error details out of the UI, and removes an item from client state only after a successful delete response.
 - `server/item-validation.test.js` covers name type, whitespace, and length boundaries.
 - `server/server.integration.test.js` verifies persistence across a server restart and safe handling of database query and startup failures.
 - `scripts/verify-docs.js` validates required SDLC deliverables, Copilot metadata, hook JSON, and PR sections.

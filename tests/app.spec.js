@@ -127,6 +127,52 @@ test('items remain available after reloading the page', async ({ page }) => {
   await expect(page.locator('.item-list')).not.toContainText(uniqueName);
 });
 
+test('does not restore a deleted item from an older list response', async ({ page }) => {
+  let releaseInitialFetch;
+  let releaseInitialResponse;
+  let resolveInitialResponseFetched;
+  const initialFetchGate = new Promise((resolve) => { releaseInitialFetch = resolve; });
+  const initialResponseGate = new Promise((resolve) => { releaseInitialResponse = resolve; });
+  const initialResponseFetched = new Promise((resolve) => {
+    resolveInitialResponseFetched = resolve;
+  });
+  let holdFirstListRequest = true;
+
+  await page.route('**/api/items', async (route) => {
+    if (route.request().method() === 'GET' && holdFirstListRequest) {
+      holdFirstListRequest = false;
+      await initialFetchGate;
+      const response = await route.fetch();
+      resolveInitialResponseFetched();
+      await initialResponseGate;
+      await route.fulfill({ response });
+      return;
+    }
+
+    await route.continue();
+  });
+
+  try {
+    await page.goto('/');
+    const uniqueName = `Concurrent Item ${Date.now()}`;
+    await page.fill('input[placeholder="New item name"]', uniqueName);
+    await page.click('button:has-text("Add")');
+    await expect(page.locator('.item-list')).toContainText(uniqueName);
+
+    releaseInitialFetch();
+    await initialResponseFetched;
+
+    const row = page.locator('li', { hasText: uniqueName });
+    await deleteItemFromPage(page, row);
+    releaseInitialResponse();
+
+    await expect(page.locator('.item-list')).not.toContainText(uniqueName);
+  } finally {
+    releaseInitialFetch();
+    releaseInitialResponse();
+  }
+});
+
 test('shows a friendly message when loading items fails', async ({ page }) => {
   await page.route('**/api/items', (route) => route.fulfill({
     status: 500,

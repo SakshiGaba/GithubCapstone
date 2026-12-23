@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 async function getErrorMessage(response, fallback) {
   if (response.status >= 500) {
@@ -14,8 +14,10 @@ function App() {
   const [name, setName] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const itemsRequestVersion = useRef(0);
 
   const loadItems = useCallback(async () => {
+    const requestVersion = ++itemsRequestVersion.current;
     try {
       const response = await fetch('/api/items');
       if (!response.ok) {
@@ -27,12 +29,17 @@ function App() {
         throw new Error('The item list response was invalid.');
       }
 
+      if (requestVersion !== itemsRequestVersion.current) return;
       setItems(data);
       setError('');
     } catch {
-      setError('Something went wrong loading items. Please try again.');
+      if (requestVersion === itemsRequestVersion.current) {
+        setError('Something went wrong loading items. Please try again.');
+      }
     } finally {
-      setLoading(false);
+      if (requestVersion === itemsRequestVersion.current) {
+        setLoading(false);
+      }
     }
   }, []);
 
@@ -74,9 +81,8 @@ function App() {
         return;
       }
 
-      setItems((currentItems) => (
-        currentItems.filter((item) => String(item.id) !== String(id))
-      ));
+      itemsRequestVersion.current += 1;
+      setItems((currentItems) => currentItems.filter((item) => item.id !== id));
       setError('');
     } catch {
       setError('Something went wrong. Please try again.');

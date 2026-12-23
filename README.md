@@ -99,3 +99,7 @@ npm run build
 ```
 
 The output goes to `client/build/`. You can then serve it with any static file server, or configure Express to serve it directly (add `express.static` in `server/index.js` pointing at `../client/build`).
+
+## Agentic SDLC capstone
+
+The repository also includes the Automated Documentation Sync capstone scaffold. Its workflow assets are in `.github/agents/`, `.github/instructions/`, and `.github/skills/`; the lifecycle deliverables are the root-level `requirements.md`, `architecture.md`, `design-review.md`, `impl-plan.md`, `implementation.md`, `code-review.md`, `verification.md`, and `pr-draft.md`.

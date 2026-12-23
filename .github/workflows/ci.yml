@@ -26,3 +26,13 @@ jobs:
       - run: npm test
       - run: npm --prefix client run build
       - run: npm run verify:docs
+      - name: Upload Playwright failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failure-results
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 7

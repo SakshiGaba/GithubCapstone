@@ -11,7 +11,7 @@ Completes the repository's agentic SDLC workflow with role-specific Copilot asse
 - `.github/skills/pr-preparation/SKILL.md`, `requirements-clarification/SKILL.md`, `sdlc-stage-gates/SKILL.md`, `verification/SKILL.md` — add reusable requirements, stage-gate, verification, and PR workflows.
 - `.github/prompts/architecture.prompt.md`, `design-review.prompt.md`, `pr-draft.prompt.md`, `requirements.prompt.md`, `verification.prompt.md` — add reusable stage entry points.
 - `.github/hooks/capstone-demo.json` — add a non-approving session-start reminder.
-- `.github/workflows/ci.yml` — run tests, client build, and documentation checks for PRs and pushes to `main`.
+- `.github/workflows/ci.yml` — run tests, client build, and documentation checks for PRs and pushes to `main`; upload Playwright artifacts on failure.
 - `.gitignore`, `.mcp.json`, `All`, `.github/hooks/scripts/.gitkeep`, `.github/skills/.gitkeep`, `browser_tests/.gitkeep`, `instance/.gitkeep`, `readinglog/.gitkeep`, `requirements.txt`, `requirements-dev.txt` — retain the branch's initial workspace scaffolding, ignore rules, and placeholders.
 - `.github/copilot-instructions.md`, `README.md`, `requirements.md`, `architecture.md`, `design-review.md`, `impl-plan.md`, `implementation.md`, `code-review.md`, `verification.md`, `sdlc-state.md` — reconcile the story source and record approvals, decisions, test evidence, scope, and blockers.
 - `CHANGELOG.md`, `pr-draft.md` — record the completed workflow changes and required PR content.
@@ -30,13 +30,13 @@ Completes the repository's agentic SDLC workflow with role-specific Copilot asse
 - `npm.cmd run verify:docs` — passed: required SDLC documents, Copilot metadata, hook JSON, and PR sections validated.
 - `git diff --check` — passed.
 - npm audits — not clean: root 1 critical; server 16 advisories (2 critical); client 56 advisories (4 critical). Details and remediation limitations are in `verification.md`.
-- GitHub Actions run 1 stopped at client `npm ci` because npm 10 reported the existing lockfile missing `yaml@2.9.1`. Runs 2-5 reached the browser tests but exposed stale UI state after successful deletes. The client now ignores superseded list responses; the regression and full CI-configured local suite pass, remote rerun pending.
+- GitHub Actions run 1 stopped at client `npm ci` because npm 10 reported the existing lockfile missing `yaml@2.9.1`. Runs 2-6 reached the browser tests but exposed stale UI state after successful deletes. The client now ignores superseded list responses; the regression and full CI-configured local suite pass. CI will upload failure traces on the next run.
 
 ## Known Limitations
 
 - Seven critical dependency advisories remain. Fixing them requires major dependency/toolchain upgrades, including `sqlite3` and the Create React App toolchain.
 - The one-second performance target has not been measured against a defined dataset.
-- Copilot files passed structural checks but have not been exercised in a live VS Code/Copilot CLI session; a remote GitHub Actions rerun for the stale-response fix is pending.
+- Copilot files passed structural checks but have not been exercised in a live VS Code/Copilot CLI session; the latest remote test failure is being diagnosed with captured Playwright traces.
 - Hosting and production deployment are out of scope.
 
 ## Reviewer Checklist

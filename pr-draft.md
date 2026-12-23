@@ -21,22 +21,22 @@ Completes the repository's agentic SDLC workflow with role-specific Copilot asse
 - `server/server.integration.test.js` — test persistence across server restart and safe database startup/query failures.
 - `scripts/verify-docs.js` — validate required SDLC documents, Copilot metadata, hook JSON, and PR sections.
 - `agents/userstory.docx` — retain the confirmed Word-format story source.
-- `client/src/App.js`, `tests/app.spec.js`, dependency manifests/lockfiles — retain client error handling and browser/API coverage, ignore superseded list responses, and prevent stale data from restoring a deleted row.
+- `client/src/App.js`, `tests/app.spec.js`, dependency manifests/lockfiles — retain client error handling and browser/API coverage, ignore superseded list responses, prevent stale data from restoring a deleted row, and assert deleted-row absence without requiring the empty list element to remain mounted.
 
 ## Test Evidence
 
-- `CI=true npm.cmd test` — passed locally: 6 server unit/integration tests and 13 Playwright tests, including the stale-response regression.
+- `CI=true DB_PATH=<fresh SQLite file> npm.cmd test` — passed locally: 6 server unit/integration tests and 13 Playwright tests, including the stale-response regression, against an empty database.
 - `npm.cmd --prefix client run build` — passed: production build compiled.
 - `npm.cmd run verify:docs` — passed: required SDLC documents, Copilot metadata, hook JSON, and PR sections validated.
 - `git diff --check` — passed.
 - npm audits — not clean: root 1 critical; server 16 advisories (2 critical); client 56 advisories (4 critical). Details and remediation limitations are in `verification.md`.
-- GitHub Actions run 1 stopped at client `npm ci` because npm 10 reported the existing lockfile missing `yaml@2.9.1`. Runs 2-6 reached the browser tests but exposed stale UI state after successful deletes. The client now ignores superseded list responses; the regression and full CI-configured local suite pass. CI will upload failure traces on the next run.
+- GitHub Actions run 1 stopped at client `npm ci` because npm 10 reported the existing lockfile missing `yaml@2.9.1`. Runs 2-8 reached browser tests but failed deletion assertions. Run 8 artifacts show the app correctly unmounts `.item-list` when deletion leaves no rows; tests now assert the deleted row is absent. The local fix passes; remote CI still reflects the earlier commit.
 
 ## Known Limitations
 
 - Seven critical dependency advisories remain. Fixing them requires major dependency/toolchain upgrades, including `sqlite3` and the Create React App toolchain.
 - The one-second performance target has not been measured against a defined dataset.
-- Copilot files passed structural checks but have not been exercised in a live VS Code/Copilot CLI session; the latest remote test failure is being diagnosed with captured Playwright traces.
+- Copilot files passed structural checks but have not been exercised in a live VS Code/Copilot CLI session; the latest CI assertion fix has not been run remotely.
 - Hosting and production deployment are out of scope.
 
 ## Reviewer Checklist

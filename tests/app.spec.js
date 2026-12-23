@@ -29,7 +29,7 @@ test('can add a new item', async ({ page }) => {
 
   const row = page.locator('li', { hasText: uniqueName });
   await deleteItemFromPage(page, row);
-  await expect(page.locator('.item-list')).not.toContainText(uniqueName);
+  await expect(row).toHaveCount(0);
 });
 
 test('can delete an item', async ({ page }) => {
@@ -43,7 +43,7 @@ test('can delete an item', async ({ page }) => {
   const row = page.locator('li', { hasText: uniqueName });
   await deleteItemFromPage(page, row);
 
-  await expect(page.locator('.item-list')).not.toContainText(uniqueName);
+  await expect(row).toHaveCount(0);
 });
 
 test('cannot add an empty item', async ({ page }) => {
@@ -124,7 +124,7 @@ test('items remain available after reloading the page', async ({ page }) => {
 
   const row = page.locator('li', { hasText: uniqueName });
   await deleteItemFromPage(page, row);
-  await expect(page.locator('.item-list')).not.toContainText(uniqueName);
+  await expect(row).toHaveCount(0);
 });
 
 test('does not restore a deleted item from an older list response', async ({ page }) => {
@@ -166,7 +166,7 @@ test('does not restore a deleted item from an older list response', async ({ pag
     await deleteItemFromPage(page, row);
     releaseInitialResponse();
 
-    await expect(page.locator('.item-list')).not.toContainText(uniqueName);
+    await expect(row).toHaveCount(0);
   } finally {
     releaseInitialFetch();
     releaseInitialResponse();

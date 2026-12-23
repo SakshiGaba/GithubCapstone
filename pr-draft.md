@@ -26,18 +26,18 @@ Completes the repository's agentic SDLC workflow with role-specific Copilot asse
 ## Test Evidence
 
 - `CI=true DB_PATH=<fresh SQLite file> npm.cmd test` — passed locally: 6 server unit/integration tests and 14 Playwright tests, including the stale-response regression and 100-item performance threshold, against an empty database.
-- 100-item performance test — passed locally at 513 ms in the full suite (649 ms in a separate run); GitHub Actions confirmation is pending.
+- 100-item performance test — passed locally at 513 ms in the full suite (649 ms in a separate run) and passed in GitHub Actions on commit `0f4fa0d`.
 - `npm.cmd --prefix client run build` — passed: production build compiled.
 - `npm.cmd run verify:docs` — passed: required SDLC documents, Copilot metadata, hook JSON, and PR sections validated.
 - `git diff --check` — passed.
-- [GitHub Actions run 11](https://github.com/SakshiGaba/GithubCapstone/actions/runs/51335913266) — passed on commit `54dcdfd`, before the current local changes.
+- [GitHub Actions run](https://github.com/SakshiGaba/GithubCapstone/actions/runs/51345581662) — passed on commit `0f4fa0d`: tests, client build, documentation check, and 100-item performance threshold.
 - Current npm audits: root 0 advisories; server 3 advisories (1 high, 2 moderate); client 38 advisories (19 high, 10 moderate, 9 low). There are zero critical advisories; details are in `verification.md`.
 - Runs 1-8 failed during dependency setup or browser assertions. Run 8 artifacts showed that deleting the final item correctly unmounts `.item-list`; the tests now assert that the specific row disappears.
 
 ## Known Limitations
 
 - Noncritical dependency advisories remain: server 3 (1 high, 2 moderate) and client 38 (19 high, 10 moderate, 9 low). The user accepted these findings for merge; reassess them before production deployment.
-- The 100-item one-second performance target passes locally; confirmation in GitHub Actions is pending.
+- The 100-item one-second performance target passes locally and in GitHub Actions.
 - Copilot files passed structural checks but have not been exercised in a live VS Code/Copilot CLI session.
 - Hosting and production deployment are out of scope.
 

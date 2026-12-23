@@ -19,7 +19,7 @@ The application plan was approved by the user and completed. The user then reque
 
 ## Blockers
 
-- Confirm the 100-item performance threshold in GitHub Actions; the local full-suite measurement is 513 ms.
+- The 100-item performance threshold passes locally at 513 ms and in GitHub Actions on commit `0f4fa0d`.
 
 ## Agentic SDLC completion tasks
 
@@ -30,12 +30,12 @@ The application plan was approved by the user and completed. The user then reque
 | 11 | Add reusable stage skills, prompt entry points, and a non-approving session-start hook. | 9 | Done |
 | 12 | Add unit and process-level integration tests for validation, restart persistence, and database failures. | Existing implementation | Done |
 | 13 | Add an automated documentation quality check and GitHub Actions verification workflow. | 10-12 | Done |
-| 14 | Run code, build, and document verification; update review and PR evidence. | 10-13 | Done locally; current GitHub Actions run pending |
-| 15 | Open a PR and wait for required reviews and CI before merge. | 14 | PR #2 is closed and draft; do not merge until reopened and required checks/reviews are satisfied |
+| 14 | Run code, build, and document verification; update review and PR evidence. | 10-13 | Done locally and in GitHub Actions on commit `0f4fa0d` |
+| 15 | Open a PR and wait for required reviews and CI before merge. | 14 | PR #2 reopened as draft; CI passes; update the description and merge |
 
 ## Release blockers
 
 - Critical findings are resolved (zero remain). The user accepted the remaining noncritical advisories for merge; reassess or remediate them before treating the project as production-ready.
-- The 100-item performance target passes locally at 513 ms; GitHub Actions confirmation is pending.
+- The 100-item performance target passes locally at 513 ms and in GitHub Actions.
 - Copilot customizations are structurally checked but have not been exercised in a live Copilot Agent Mode/CLI session.
-- GitHub Actions run 11 passed before the latest local changes; the current changes still need CI verification.
+- GitHub Actions check `51345581662` passed on commit `0f4fa0d`.

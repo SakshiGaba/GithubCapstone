@@ -29,7 +29,7 @@ Completes the repository's agentic SDLC workflow with role-specific Copilot asse
 - `npm.cmd --prefix client run build` — passed: production build compiled.
 - `npm.cmd run verify:docs` — passed: required SDLC documents, Copilot metadata, hook JSON, and PR sections validated.
 - `git diff --check` — passed.
-- [GitHub Actions run 9](https://github.com/SakshiGaba/GithubCapstone/actions/runs/51335368109) — passed on commit `e72d62e`: tests, client build, and documentation checks.
+- [GitHub Actions run 10](https://github.com/SakshiGaba/GithubCapstone/actions/runs/51335913266) — passed on commit `4a916e0`: tests, client build, and documentation checks.
 - npm audits — not clean: root 1 critical; server 16 advisories (2 critical); client 56 advisories (4 critical). Details and remediation limitations are in `verification.md`.
 - Runs 1-8 failed during dependency setup or browser assertions. Run 8 artifacts showed that deleting the final item correctly unmounts `.item-list`; the tests now assert that the specific row disappears.
 
